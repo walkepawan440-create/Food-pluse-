@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exam Compass | Engineering Practice</title>
+<style>
+:root{--navy:#10233f;--blue:#2563eb;--cyan:#dff5f2;--bg:#f4f7fb;--ink:#182538;--muted:#68778c;--line:#e3eaf2;--white:#fff;--green:#087f5b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+header{background:linear-gradient(120deg,#10233f,#174b71);color:white;padding:18px max(18px,calc((100% - 1100px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-size:20px;font-weight:800;letter-spacing:.2px}.brand span{color:#77e0c1}.tag{font-size:12px;color:#d6e6f5}
+main{max-width:1100px;margin:26px auto;padding:0 16px 50px}.hero{padding:22px 0 14px}.hero h1{font-size:clamp(27px,5vw,40px);margin:0 0 8px;color:var(--navy)}.hero p{margin:0;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{background:white;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 5px 18px #142d4a0a}.wide{grid-column:1/-1}
+h2{font-size:18px;margin:0 0 16px;color:var(--navy)}label{display:block;font-weight:650;font-size:13px;margin:13px 0 6px}input,select,textarea{width:100%;padding:12px 13px;border:1px solid #d7e0eb;border-radius:10px;background:white;color:var(--ink);font:inherit;font-size:14px;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2563eb18}textarea{min-height:100px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.checks{display:flex;gap:9px;flex-wrap:wrap}.chip{border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:13px;background:#f9fbfe}.chip input{width:auto;margin-right:5px}
+button{border:0;border-radius:11px;padding:12px 17px;font-weight:750;font-size:14px;cursor:pointer;background:var(--blue);color:white}button.secondary{background:#eaf1ff;color:#194a9b}button.dark{background:var(--navy)}button:disabled{opacity:.45;cursor:not-allowed}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:17px}
+.hint{font-size:12px;color:var(--muted);line-height:1.5}.notice{background:#fff8e8;border:1px solid #f2dfb2;padding:11px 13px;border-radius:10px;font-size:12px;color:#76551a;margin-top:12px}
+.hidden{display:none!important}.status{margin-top:12px;color:var(--green);font-size:13px;font-weight:650}.question{border:1px solid var(--line);border-radius:13px;padding:16px;margin:12px 0;background:#fff}.qtop{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-bottom:9px}.qtext{font-weight:650;line-height:1.55}.options{display:grid;gap:7px;margin-top:12px}.options label{font-weight:450;margin:0;padding:9px;border:1px solid var(--line);border-radius:9px}.answer{margin-top:10px}.answer input{max-width:500px}.result{background:#eaf8f2;border:1px solid #c6ead9;padding:12px;border-radius:10px;margin-top:12px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}.row{grid-template-columns:1fr}header{padding:16px}.card{padding:16px}}
+</style>
+</head>
+<body>
+<header><div class="brand">EXAM <span>COMPASS</span></div><div class="tag">Engineering practice • Learn by solving</div></header>
+<main>
+<section class="hero"><h1>Your semester practice space.</h1><p>Choose your department, subject and question count. Practice numericals, MCQs and short theory.</p></section>
+<div class="grid">
+<section class="card" id="loginCard">
+<h2>Student / Admin Login</h2>
+<label for="role">Login as</label><select id="role"><option value="student">Student</option><option value="admin">Admin</option></select>
+<label for="fullname">Full name</label><input id="fullname" placeholder="Enter your full name">
+<label for="college">College / University</label><input id="college" placeholder="Enter college or university">
+<label for="loginPassword">Password</label><input id="loginPassword" type="password" placeholder="Enter demo password">
+<div class="actions"><button id="loginBtn">Continue to practice</button></div>
+<div class="hint">Demo admin password: <b>Pawan@123</b> · Demo student password: <b>Om@121</b></div>
+<div class="notice">Demo only: these shared passwords are visible in this page's code. Do not use real or private passwords here. This prototype does not provide secure accounts or cloud storage.</div>
+<div id="loginStatus" class="status"></div>
+</section>
+<section class="card" id="practiceCard">
+<h2>Build your practice set</h2>
+<div class="row">
+<div><label for="department">Department</label><select id="department">
+<option>AI & Machine Learning (AIML)</option><option>AI & Data Science (AIDS / AIDL)</option><option>Computer Science & Engineering (CSE)</option><option>Electronics & Communication (ECE)</option><option>Electronics & Telecommunication (ENTC)</option><option>Mechanical Engineering</option><option>Civil Engineering</option>
+</select></div>
+<div><label for="year">Academic year</label><select id="year"><option>First Year</option><option>Second Year</option><option>Third Year</option><option>Final Year</option></select></div>
+</div>
+<div class="row">
+<div><label for="semester">Semester</label><select id="semester"><option>Semester 1</option><option>Semester 2</option><option>Semester 3</option><option>Semester 4</option><option>Semester 5</option><option>Semester 6</option><option>Semester 7</option><option>Semester 8</option></select></div>
+<div><label for="subject">Subject</label><input id="subject" value="Fundamental Computing Science" placeholder="e.g. Engineering Mathematics"></div>
+</div>
+<label for="topic">Topic / Chapter</label><input id="topic" value="Number System" placeholder="e.g. IEEE 754, Limits, Arrays">
+<div class="row">
+<div><label for="count">How many questions do you want?</label><select id="count"><option>5</option><option selected>10</option><option>15</option><option>20</option><option>25</option><option>30</option><option value="custom">Custom</option></select></div>
+<div id="customWrap" class="hidden"><label for="customCount">Custom question count</label><input id="customCount" type="number" min="1" max="50" value="12"></div>
+</div>
+<label>Question format</label>
+<div class="checks">
+<label class="chip"><input type="checkbox" name="kind" value="Numerical" checked>Numerical</label>
+<label class="chip"><input type="checkbox" name="kind" value="MCQ" checked>MCQ</label>
+<label class="chip"><input type="checkbox" name="kind" value="Theory" checked>Short theory</label>
+</div>
+<label for="difficulty">Difficulty</label><select id="difficulty"><option>Mixed</option><option>Easy</option><option>Medium</option><option>Hard</option></select>
+<div class="actions"><button id="generateBtn">Generate practice questions</button><button class="secondary" id="clearBtn">Clear answers</button></div>
+<p class="hint">Numerical questions are calculation-based. Theory questions are kept to one or two lines. MCQs include four options.</p>
+</section>
+<section class="card wide">
+<h2>Practice assessment questions</h2>
+<p class="hint">Paste a topic, sample question or assessment prompt to create a fresh practice set on the same concepts. This demo uses the text to guide a local template set; it does not use an AI service.</p>
+<textarea id="assessmentText" placeholder="Paste your assessment question or topic here..."></textarea>
+<div class="actions"><button class="secondary" id="useAssessment">Use pasted topic</button></div>
+</section>
+<section class="card wide hidden" id="questionsCard">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h2 style="margin:0">Your practice questions</h2><span class="hint" id="questionMeta"></span></div>
+<div id="questions"></div>
+<div class="actions"><button id="checkBtn">Check answers</button><button class="secondary" id="newSetBtn">Generate fresh set</button></div>
+<div id="score" class="result hidden"></div>
+</section>
+</div>
+</main>
+<footer>Exam Compass · Prototype for practice. Verify your official syllabus with your college or university.</footer>
+<script>
+const $=id=>document.getElementById(id);
+const bank=[
+{type:'Numerical',q:'Convert (245)₁₀ into binary and hexadecimal.',a:'Binary: 11110101; Hexadecimal: F5',hint:'Repeated division by 2 and 16.'},
+{type:'Numerical',q:'Convert (101101)₂ into decimal and octal.',a:'Decimal: 45; Octal: 55',hint:'Use positional weights, then group binary digits in threes.'},
+{type:'Numerical',q:'Convert (7B)₁₆ into decimal.',a:'123',hint:'7 × 16 + 11 = 123.'},
+{type:'Numerical',q:'Convert decimal 58 into 8-bit binary.',a:'00111010',hint:'58 = 32 + 16 + 8 + 2.'},
+{type:'Numerical',q:'Convert (11010110)₂ into hexadecimal.',a:'D6',hint:'Group into 4-bit groups: 1101 0110.'},
+{type:'Numerical',q:'Represent decimal 13.25 in binary.',a:'1101.01₂',hint:'13 = 1101₂ and 0.25 = .01₂.'},
+{type:'Numerical',q:'Find the 8-bit 2’s complement representation of −18.',a:'11101110',hint:'Write +18 as 00010010, invert and add 1.'},
+{type:'Numerical',q:'Convert binary 101011 to Gray code.',a:'111110',hint:'Keep the first bit; XOR each adjacent pair of binary bits.'},
+{type:'Numerical',q:'Write decimal 59 in packed BCD.',a:'0101 1001',hint:'Convert each decimal digit separately into 4 bits.'},
+{type:'Numerical',q:'How many bits are required to represent 0 to 255 in unsigned binary?',a:'8 bits',hint:'2⁸ = 256 possible values.'},
+{type:'MCQ',q:'Which number system uses base 16?',opts:['Binary','Octal','Decimal','Hexadecimal'],a:'D',hint:'Hexadecimal uses digits 0–9 and A–F.'},
+{type:'MCQ',q:'Which code changes only one bit between adjacent values?',opts:['BCD','Gray code','ASCII','Excess-3'],a:'B',hint:'It is designed to reduce transition errors.'},
+{type:'MCQ',q:'How many bits are present in a standard byte?',opts:['4','8','16','32'],a:'B',hint:'A byte contains eight bits.'},
+{type:'MCQ',q:'Which method is commonly used to detect and correct a single-bit error?',opts:['Hamming code','BCD','ASCII','Gray code'],a:'A',hint:'It uses parity bits at selected positions.'},
+{type:'MCQ',q:'In IEEE 754 single precision, how many exponent bits are used?',opts:['8','11','23','52'],a:'A',hint:'Single precision has 1 sign, 8 exponent and 23 fraction bits.'},
+{type:'Theory',q:'What is a number system?',a:'A method of representing numbers using a set of symbols and a base.',hint:'Keep your answer to one or two lines.'},
+{type:'Theory',q:'What is Gray code?',a:'A binary-coded system in which consecutive values differ by only one bit.',hint:'Keep your answer to one or two lines.'},
+{type:'Theory',q:'What is BCD?',a:'Binary Coded Decimal represents each decimal digit separately using four bits.',hint:'Keep your answer to one or two lines.'},
+{type:'Theory',q:'What is the purpose of a parity bit?',a:'It adds a bit to help detect errors in transmitted or stored data.',hint:'Keep your answer to one or two lines.'},
+{type:'Theory',q:'What does IEEE 754 define?',a:'It defines standard formats for representing floating-point numbers in computers.',hint:'Keep your answer to one or two lines.'}
+];
+let current=[];
+$('count').addEventListener('change',()=> $('customWrap').classList.toggle('hidden',$('count').value!=='custom'));
+$('loginBtn').addEventListener('click',()=>{
+ const role=$('role').value, name=$('fullname').value.trim(), college=$('college').value.trim(), pass=$('loginPassword').value;
+ if(!name||!college){$('loginStatus').textContent='Please enter your full name and college.';return}
+ if(pass!==(role==='admin'?'Pawan@123':'Om@121')){$('loginStatus').textContent='Password does not match the demo '+role+' password.';return}
+ $('loginStatus').textContent='Welcome, '+name+'! You can start practising.';
+});
+$('useAssessment').addEventListener('click',()=>{
+ const t=$('assessmentText').value.trim();if(!t){alert('Paste a question or topic first.');return}
+ $('topic').value=t.slice(0,90);$('assessmentText').value='';alert('Topic added. Now generate your practice set. The generated questions will be based on the built-in demo bank.');
+});
+function generate(){
+ const kinds=[...document.querySelectorAll('input[name="kind"]:checked')].map(x=>x.value);
+ if(!kinds.length){alert('Select at least one question format.');return}
+ let n=$('count').value==='custom'?Number($('customCount').value):Number($('count').value);
+ if(!Number.isInteger(n)||n<1||n>50){alert('Choose between 1 and 50 questions.');return}
+ let pool=bank.filter(q=>kinds.includes(q.type));
+ // Cycle through the available bank so requested count is respected; shuffle for a fresh order.
+ pool=pool.sort(()=>Math.random()-.5);
+ current=Array.from({length:n},(_,i)=>({...pool[i%pool.length],id:i}));
+ $('questionMeta').textContent=`${n} questions · ${$('subject').value} · ${$('topic').value}`;
+ $('questions').innerHTML=current.map((q,i)=>`<article class="question"><div class="qtop"><span>Question ${i+1} · ${q.type}</span><span>${$('difficulty').value} practice</span></div><div class="qtext">${q.q}</div>${q.type==='MCQ'?`<div class="options">${q.opts.map((o,j)=>`<label><input type="radio" name="ans${i}" value="${'ABCD'[j]}"> ${'ABCD'[j]}) ${o}</label>`).join('')}</div>`:`<div class="answer"><label for="ans${i}">${q.type==='Numerical'?'Your answer':'Write a short answer (1–2 lines)'}</label><input id="ans${i}" placeholder="Type your answer"></div>`}<div class="hint" style="margin-top:9px">Hint: ${q.hint}</div><div class="hint hidden" id="sol${i}"><b>Suggested answer:</b> ${q.a}</div></article>`).join('');
+ $('questionsCard').classList.remove('hidden');$('score').classList.add('hidden');$('questionsCard').scrollIntoView({behavior:'smooth'});
+}
+$('generateBtn').addEventListener('click',generate);$('newSetBtn').addEventListener('click',generate);
+$('clearBtn').addEventListener('click',()=>{document.querySelectorAll('#questions input').forEach(x=>{if(x.type==='radio')x.checked=false;else x.value=''})});
+$('checkBtn').addEventListener('click',()=>{
+ let attempted=0,correct=0;
+ current.forEach((q,i)=>{
+  const el=q.type==='MCQ'?document.querySelector(`input[name="ans${i}"]:checked`):$('ans'+i);
+  const val=el?el.value.trim():'';
+  if(val)attempted++;
+  if(q.type==='MCQ'&&val.toUpperCase()===q.a)correct++;
+  $('sol'+i).classList.remove('hidden');
+ });
+ $('score').textContent=`Answers attempted: ${attempted} of ${current.length}. MCQ correct: ${correct}. Suggested answers are shown below each question. For numerical and theory questions, compare your response with the suggested answer.`;
+ $('score').classList.remove('hidden');
+});
+</script>
+</body>
+</html>
